@@ -44,6 +44,6 @@ awk '/./ {last=NR} END {print last+0}' [filename]
 
 ## Contributing & License
 
-If you are submitting a new book via pull request, please verify that your line count matches the filename and adheres to the required `.epd` format before opening the PR.
+If you are submitting a new book via pull request, please verify that your position count matches the filename and adheres to the required `.epd` format before opening the PR.
 
 This collection is dedicated to the public domain under the [**CC0 1.0 Universal**](https://github.com/CoderTheSheriff/chess-books/blob/main/LICENSE) license.
