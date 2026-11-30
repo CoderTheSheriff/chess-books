@@ -11,6 +11,21 @@ The size category is determined by the exact number of positions in the file:
 - **Large:** 750001–7500000
 - **Huge:** 7500001+
 
+A tip to get the exact positions, since every line has one FEN, you can just get the number of lines in the `.epd` using a command.
+
+For PowerShell:
+
+```powershell
+$text = Get-Content -Raw -Path "[FILENAME]"
+if ([string]::IsNullOrEmpty($text) -or $text -match '^[\r\n]+$') { 0 } else { ($text.TrimEnd("`r", "`n") -split '\r?\n').Count }
+```
+
+For Linux/macOS terminal:
+
+```bash
+awk '/./ {last=NR} END {print last+0}' [FILENAME]
+```
+
 ## Format & Compression
 
 Every line in an `.epd` file must be deduplicated and strictly follow this format (using the first four FEN fields followed by the `c9` WDL opcode):
@@ -27,10 +42,10 @@ rnbqkbnr/1p4pp/p3pP2/3p4/3P4/8/PP3PPP/RNBQKBNR w KQkq - c9 "1-0";
 
 In WDL, there are 4 results used:
 
-- White wins: 1-0
-- Black wins: 0-1
-- Draw: 1/2-1/2
-- Continuing or terminated: *
+- White wins: `1-0`
+- Black wins: `0-1`
+- Draw: `1/2-1/2`
+- Continuing or terminated: `*`
 
 Files over **400 MB** must be compressed into `.7z` archives.
 
