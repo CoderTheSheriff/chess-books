@@ -1,0 +1,57 @@
+[Event "Fool's Mate"]
+[Result "0-1"]
+
+1. f3 e5 2. g4 Qh4# 0-1
+
+[Event "Resignation"]
+[Result "1-0"]
+
+1. e4 e5 2. d3 Nc6 3. Nf3 Bc5 4. Bg5 h6 1-0
+
+[Event "Timeout"]
+[Termination "Player won on time"]
+[Result "1-0"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 e6 7. f4 h6 8. Bh4
+Qb6 9. a3 Nc6 10. Bf2 Qc7 11. Qd3 Be7 12. Be2 Bd7 13. Rd1 O-O 14. O-O Rac8 15.
+Nb3 b5 16. Qg3 Kh8 1-0
+
+[Event "Game Forfeit"]
+[Termination "Abandoned"]
+[Result "0-1"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 0-1
+
+[Event "Stalemate"]
+[Result "1/2-1/2"]
+
+1. e3 a5 2. Qh5 Ra6 3. Qxa5 h5 4. Qxc7 Rah6 5. h4 f6 6. Qxd7+ Kf7 7. Qxb7 Qd3 8.
+Qxb8 Qh7 9. Qxc8 Kg6 10. Qe6 1/2-1/2
+
+[Event "Unknown Result"]
+[Result "*"]
+
+1. e4 e5 *
+
+[Event "Draw by Agreement"]
+[Termination "Drawn by mutual agreement"]
+[Result "1/2-1/2"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 1/2-1/2
+
+[Event "Threefold Repetition"]
+[Termination "Drawn by repetition"]
+[Result "1/2-1/2"]
+
+1. Nf3 Nf6 2. Ng1 Ng8 3. Nf3 Nf6 4. Ng1 Ng8 5. Nf3 Nf6 1/2-1/2
+
+[Event "Insufficient Material"]
+[Termination "Drawn by insufficient material"]
+[Result "1/2-1/2"]
+
+1. Na3 Nh6 2. f3 f6 3. h3 Ng8 4. Rh2 b5 5. Nxb5 Kf7 6. Nxc7 Qxc7 7. e3 a6 8. Bxa6 Nh6 9. Be2 Qxh2 10. h4 Qxg2 11. Bd3 Rxa2 12. Rxa2 Qxf3 13. Nxf3 Nc6 14. Be2 Ba6 15. Rxa6 f5 16. Rxc6 dxc6 17. Bf1 Kg8 18. Bc4+ Nf7 19. Bxf7+ Kxf7 20. Kf2 Ke6 21. Ke1 Kf6 22. Qe2 e5 23. c3 Bd6 24. Nxe5 Kxe5 25. Qf3 Kf6 26. Qxc6 Ke6 27. c4 Rf8 28. Qxd6+ Kxd6 29. h5 Re8 30. Kd1 Kc5 31. d3 Rxe3 32. Bxe3+ Kd6 33. Bd2 Kc7 34. Be1 g5 35. hxg6 Kc6 36. g7 Kc5 37. g8=R h6 38. Bh4 Kd6 39. Ke1 Kd7 40. b3 Kc7 41. Rc8+ Kxc8 42. Kf1 Kb8 43. Be1 Kb7 44. Bf2 f4 45. Be1 h5 46. b4 Kc8 47. b5 h4 48. Bxh4 Kc7 49. Be7 Kd7 50. Ke1 Kxe7 51. Kd1 f3 52. d4 Kd8 53. b6 Ke8 54. c5 f2 55. Kc2 f1=N 56. d5 Ke7 57. Kb3 Kf6 58. Ka4 Ne3 59. Kb5 Nxd5 60. Kc6 Nxb6 61. Kd6 Kg5 62. cxb6 Kg6 63. Kc5 Kg7 64. Kd5 Kf8 65. Kc4 Ke7 66. Kb5 Kd7 67. Kb4 Kc6 68. Kb3 Kxb6 1/2-1/2
+
+[Event "En Passant & Promotion Checkmate"]
+[Result "1-0"]
+
+1. g4 f5 2. gxf5 g5 3. fxg6 h5 4. Bg2 Nf6 5. Bxb7 Nh7 6. Bxc8 d6 7. e4 Qxc8 8. gxh7 Qf5 9. exf5 Rxh7 10. Qxh5+ Rxh5 11. Nh3 Rxf5 12. Nf4 Rxf4 13. Kf1 Rxf2+ 14. Kxf2 d5 15. c3 e5 16. Re1 Nc6 17. Rxe5+ Nxe5 18. d4 Kd7 19. dxe5 Bh6 20. Bxh6 Kc8 21. a3 Kd8 22. h3 c6 23. Kg2 a6 24. Bf8 Kd7 25. Bc5 Rd8 26. Kg3 Kc8 27. Kg4 Rf8 28. Bxf8 Kc7 29. Bg7 Kb6 30. c4 dxc4 31. Bf6 Ka5 32. Kg3 Kb6 33. Kh4 Kc5 34. Nc3 Kb6 35. Kh5 Kb7 36. Bg5 Kb6 37. Kg4 c5 38. Kg3 Kb7 39. Rc1 a5 40. Ra1 Ka7 41. Rc1 Kb7 42. Re1 Ka6 43. Kf2 a4 44. Bd8 Kb7 45. Nxa4 Kc8 46. Nxc5 Kxd8 47. e6 Kc7 48. b4 cxb3 49. Nxb3 Kb6 50. Nc1 Kc7 51. Re3 Kc6 52. Kg3 Kb7 53. Re4 Kb8 54. Kg4 Kb7 55. Kg5 Ka6 56. Kh4 Ka5 57. a4 Ka6 58. Re3 Ka7 59. Rc3 Kb7 60. Rc2 Ka7 61. Rf2 Ka6 62. Rf5 Ka7 63. Kg4 Ka8 64. Nd3 Kb8 65. Kh5 Kb7 66. a5 Ka7 67. Nf4 Ka8 68. Rg5 Ka7 69. Re5 Ka8 70. Rf5 Kb8 71. Rf7 Ka8 72. Rd7 Kb8 73. e7 Kc8 74. e8=Q# 1-0
