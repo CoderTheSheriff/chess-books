@@ -1,0 +1,33 @@
+# CPU build for chess-books toolkit
+FROM debian:bookworm-slim AS builder
+
+ARG ARCH=x86-64-modern
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        g++ \
+        make \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /build
+COPY Makefile ./
+COPY src/ ./src/
+
+RUN make build ARCH=${ARCH} && \
+    make epd-cleaner ARCH=${ARCH} && \
+    ./chess-books.exe perft 5
+
+FROM debian:bookworm-slim AS runtime
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        p7zip-full \
+        libstdc++6 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /work
+
+COPY --from=builder /build/chess-books.exe /usr/local/bin/chess-books.exe
+COPY --from=builder /build/epd-cleaner.exe /usr/local/bin/epd-cleaner.exe
+RUN ln -s /usr/local/bin/chess-books.exe /usr/local/bin/chess-books
+
+ENTRYPOINT ["chess-books.exe"]
+CMD ["help"]
