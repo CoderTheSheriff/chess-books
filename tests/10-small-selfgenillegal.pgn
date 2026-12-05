@@ -1,0 +1,89 @@
+[Event "Illegal Test 1"]
+[Site "Chess"]
+[Round "1"]
+[White "Player A"]
+[Black "Player B"]
+[Result "*"]
+
+1. e4 e5 2. Nd4 *
+
+[Event "Illegal Test 2"]
+[Site "Chess"]
+[Round "1"]
+[White "Player A"]
+[Black "Player B"]
+[Result "*"]
+
+1. d4 d5 2. Bc4 *
+
+[Event "Illegal Test 3"]
+[Site "Chess"]
+[Round "1"]
+[White "Player A"]
+[Black "Player B"]
+[Result "*"]
+
+1. e4 e5 2. Bc4 Nc6 3. Nf3 Nf6 4. d3 Ke7 5. O-O Kf8 6. Ng5 Ke7 *
+
+[Event "Illegal Test 4"]
+[Site "Chess"]
+[Round "1"]
+[White "Player A"]
+[Black "Player B"]
+[Result "*"]
+
+1. e4 f6 2. Qh5+ Nf6 *
+
+[Event "Illegal Test 5"]
+[Site "Chess"]
+[Round "1"]
+[White "Player A"]
+[Black "Player B"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 d6 4. d4 Nxd4 *
+
+[Event "Illegal Test 6"]
+[Site "Chess"]
+[Round "1"]
+[White "Player A"]
+[Black "Player B"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. e3 *
+
+[Event "Illegal Test 7"]
+[Site "Chess"]
+[Round "1"]
+[White "Player A"]
+[Black "Player B"]
+[Result "*"]
+
+1. e5 *
+
+[Event "Illegal Test 8"]
+[Site "Chess"]
+[Round "1"]
+[White "Player A"]
+[Black "Player B"]
+[Result "*"]
+
+1. e4 e6 2. Nf3 b6 3. Ba6 Bxa6 4. O-O *
+
+[Event "Illegal Test 9"]
+[Site "Chess"]
+[Round "1"]
+[White "Player A"]
+[Black "Player B"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. Be2 Nf6 4. Ke2 Be7 5. Ke1 O-O 6. O-O *
+
+[Event "Illegal Test 10"]
+[Site "Chess"]
+[Round "1"]
+[White "Player A"]
+[Black "Player B"]
+[Result "*"]
+
+1. Nf3 e5 2. Nf6 *
