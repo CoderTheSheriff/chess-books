@@ -1,0 +1,156 @@
+name: Validate PR
+
+on:
+  pull_request:
+    paths:
+      - 'books/**'
+      - 'src/**'
+      - 'Makefile'
+      - '.github/workflows/validate_pr.yml'
+  workflow_dispatch:
+
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install build tools and 7z
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ make p7zip-full
+
+      - name: Build toolkit
+        run: |
+          make build ARCH=x86-64-modern
+
+      - name: Run movegen self-test (Perft 5)
+        run: |
+          ./chess-books.exe perft 5
+
+      - name: Validate books directory naming & sizes
+        run: |
+          if [ -d books ]; then
+            ./chess-books.exe update check --books-dir books --strict
+          fi
+
+      - name: Validate changed books in PR
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE_REF="origin/${{ github.base_ref }}"
+            git fetch origin "${{ github.base_ref }}" --depth=1 || true
+            CHANGED=$(git diff --name-only --diff-filter=AM "$BASE_REF"...HEAD -- 'books/*.epd' 'books/*.epd.7z' || true)
+          else
+            CHANGED=$(find books -maxdepth 1 -type f \( -name '*.epd' -o -name '*.epd.7z' \) 2>/dev/null || true)
+          fi
+
+          if [ -z "$CHANGED" ]; then
+            echo "No book files changed; skipping book validation."
+            exit 0
+          fi
+
+          FAILED=0
+          TMP_DIR=$(mktemp -d)
+          trap 'rm -rf "$TMP_DIR"' EXIT
+
+          while IFS= read -r file; do
+            [ -z "$file" ] && continue
+            [ ! -f "$file" ] && continue
+
+            echo "=== Validating: $file ==="
+            if [[ "$file" == *.epd.7z ]]; then
+              ./chess-books.exe validate "$file" --strict || FAILED=1
+              7z x -y -o"$TMP_DIR" "$file" >/dev/null
+              INNER_EPD=$(find "$TMP_DIR" -maxdepth 2 -type f -name '*.epd' | head -n 1)
+              if [ -z "$INNER_EPD" ]; then
+                echo "ERROR: No .epd file found inside $file"
+                FAILED=1
+              else
+                # rename extracted file to match archive stem so count check runs
+                EXPECTED_NAME="$(basename "$file" .7z)"
+                if [ "$(basename "$INNER_EPD")" != "$EXPECTED_NAME" ]; then
+                  mv "$INNER_EPD" "$TMP_DIR/$EXPECTED_NAME"
+                  INNER_EPD="$TMP_DIR/$EXPECTED_NAME"
+                fi
+                ./chess-books.exe validate "$INNER_EPD" --strict || FAILED=1
+                rm -f "$INNER_EPD"
+              fi
+            else
+              ./chess-books.exe validate "$file" --strict || FAILED=1
+            fi
+          done <<< "$CHANGED"
+
+          exit "$FAILED"
+
+      - name: Validate illegal PGN (all 10 games must be rejected)
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          set +e
+          OUTPUT=$(./chess-books.exe validate tests/10-small-selfgenillegal.pgn 2>&1)
+          STATUS=$?
+          set -e
+
+          echo "$OUTPUT"
+
+          if [ "$STATUS" -eq 0 ]; then
+            echo "Expected validation of tests/10-small-selfgenillegal.pgn to fail, but it exited 0."
+            exit 1
+          fi
+
+          if ! grep -q 'Validation failed (10 errors, 0 duplicates out of 10 records).' <<< "$OUTPUT"; then
+            echo "Expected final summary with 10 errors out of 10 records was not found."
+            exit 1
+          fi
+
+          ERROR_COUNT=$(grep -Ec '^ERROR \[E40[23] .*Game #' <<< "$OUTPUT" || true)
+          if [ "$ERROR_COUNT" -ne 10 ]; then
+            echo "Expected 10 per-game validation errors, found $ERROR_COUNT."
+            exit 1
+          fi
+
+          for i in $(seq 1 10); do
+            if ! grep -Eq "^ERROR \[E40[23] .*Game #${i}:" <<< "$OUTPUT"; then
+              echo "Missing validation error for Game #${i}."
+              exit 1
+            fi
+          done
+
+          echo "Illegal PGN correctly rejected: all 10 games reported invalid."
+
+      - name: Validate legal PGN (all 10 games must be accepted)
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          set +e
+          OUTPUT=$(./chess-books.exe validate tests/10-small-selfgenlegal.pgn 2>&1)
+          STATUS=$?
+          set -e
+
+          echo "$OUTPUT"
+
+          if [ "$STATUS" -ne 0 ]; then
+            echo "Expected validation of tests/10-small-selfgenlegal.pgn to succeed, but it exited $STATUS."
+            exit 1
+          fi
+
+          if ! grep -q "OK: Validation passed: 10 valid records in 'tests/10-small-selfgenlegal.pgn'." <<< "$OUTPUT"; then
+            echo "Expected success summary for 10 valid records was not found."
+            exit 1
+          fi
+
+          if grep -q '^ERROR ' <<< "$OUTPUT"; then
+            echo "Legal PGN validation emitted an ERROR line."
+            exit 1
+          fi
+
+          echo "Legal PGN correctly accepted: all 10 games reported valid."
