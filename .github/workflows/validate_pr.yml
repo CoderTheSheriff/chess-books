@@ -30,12 +30,12 @@ jobs:
 
       - name: Run movegen self-test (Perft 5)
         run: |
-          ./chess-books.exe perft 5
+          ./chess-books perft 5
 
       - name: Validate books directory naming & sizes
         run: |
           if [ -d books ]; then
-            ./chess-books.exe update check --books-dir books --strict
+            ./chess-books update check --books-dir books --strict
           fi
 
       - name: Validate changed books in PR
@@ -66,7 +66,7 @@ jobs:
 
             echo "=== Validating: $file ==="
             if [[ "$file" == *.epd.7z ]]; then
-              ./chess-books.exe validate "$file" --strict || FAILED=1
+              ./chess-books validate "$file" --strict || FAILED=1
               7z x -y -o"$TMP_DIR" "$file" >/dev/null
               INNER_EPD=$(find "$TMP_DIR" -maxdepth 2 -type f -name '*.epd' | head -n 1)
               if [ -z "$INNER_EPD" ]; then
@@ -79,11 +79,11 @@ jobs:
                   mv "$INNER_EPD" "$TMP_DIR/$EXPECTED_NAME"
                   INNER_EPD="$TMP_DIR/$EXPECTED_NAME"
                 fi
-                ./chess-books.exe validate "$INNER_EPD" --strict || FAILED=1
+                ./chess-books validate "$INNER_EPD" --strict || FAILED=1
                 rm -f "$INNER_EPD"
               fi
             else
-              ./chess-books.exe validate "$file" --strict || FAILED=1
+              ./chess-books validate "$file" --strict || FAILED=1
             fi
           done <<< "$CHANGED"
 
@@ -95,7 +95,7 @@ jobs:
           set -euo pipefail
 
           set +e
-          OUTPUT=$(./chess-books.exe validate tests/10-small-selfgenillegal.pgn 2>&1)
+          OUTPUT=$(./chess-books validate tests/10-small-selfgenillegal.pgn 2>&1)
           STATUS=$?
           set -e
 
@@ -132,7 +132,7 @@ jobs:
           set -euo pipefail
 
           set +e
-          OUTPUT=$(./chess-books.exe validate tests/10-small-selfgenlegal.pgn 2>&1)
+          OUTPUT=$(./chess-books validate tests/10-small-selfgenlegal.pgn 2>&1)
           STATUS=$?
           set -e
 
