@@ -1,0 +1,38 @@
+# Git & Docker
+.git
+.github
+.gitignore
+.gitattributes
+.dockerignore
+Dockerfile*
+docker/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.log
+
+# Raw source chess files
+*.pgn
+*.pgn.zst
+*.pgn.bz2
+*.pgn.gz
+*.san
+
+# EPD generation
+*.epd
+*.7z
+
+# C++ build artifacts
+*.o
+*.out
+*.exe
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
